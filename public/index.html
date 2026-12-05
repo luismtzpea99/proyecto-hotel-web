@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WICHO&LONCHO — Tu habitación ideal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="hero-wrapper" id="inicio">
+    <header>
+      <a href="#inicio" class="brand">
+        <span class="brand-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+          </svg>
+        </span>
+        WICHO&LONCHO
+      </a>
+
+      <nav>
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#contacto">Contáctanos</a>
+      </nav>
+
+      <a href="#reservar" class="btn-outline">Reservar estancia</a>
+    </header>
+
+    <main>
+      <section class="hero-copy">
+        <div class="badge-season">
+          <span class="badge-dot"></span>
+          Más de 30 habitaciones
+        </div>
+
+        <h1>¡Encontremos tu habitación ideal!</h1>
+
+        <p class="hero-description">
+          Un hotel que se siente como si estuvieras en casa, sin las tareas de diario.
+        </p>
+
+        <a href="#actividades" class="cta-pill">
+          Haz un recorrido
+          <span class="cta-circle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </span>
+        </a>
+      </section>
+
+      <aside class="booking-card" id="reservar">
+        <!-- Etiqueta para el tipo de paquete -->
+        <div class="booking-tabs" role="tablist" aria-label="Tipo de paquete">
+          <button type="button" class="tab-btn active" data-paquete="Paquete Sencillo">
+            Paquete Sencillo
+          </button>
+          <button type="button" class="tab-btn" data-paquete="Paquete Completo">
+            Paquete Completo
+          </button>
+        </div>
+<a href="#actividades" id="paqueteBadge" class="paquete-badge" hidden>
+  ✨ Todas las actividades incluidas ✨
+</a>
+        <form id="bookingForm">
+          <!-- Etiqueta para seleccionar habitacion -->
+          <div class="field-group">
+            <label class="field-label" for="habitacionSelect">Tipo de habitación</label>
+            <div class="input-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C605B" stroke-width="2">
+                <path d="M2 4v16"></path>
+                <path d="M2 8h18a2 2 0 0 1 2 2v10"></path>
+                <path d="M2 17h20"></path>
+                <path d="M6 8v9"></path>
+              </svg>
+              <select id="habitacionSelect" required>
+                <option value="Estándar — Vista Bosque">Estándar — Vista Bosque</option>
+                <option value="Doble Alpina">Doble Alpina</option>
+                <option value="Suite Panorámica">Suite Panorámica</option>
+                <option value="Cabaña Privada">Cabaña Privada</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Etiqueta para fechas -->
+          <div class="date-grid">
+            <div>
+              <label class="field-label" for="fechaEntrada">Entrada</label>
+              <div class="input-box">
+                <input type="date" id="fechaEntrada" class="date-input" value="2026-12-18" required>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="fechaSalida">Salida</label>
+              <div class="input-box">
+                <input type="date" id="fechaSalida" class="date-input" value="2026-12-25" required>
+              </div>
+            </div>
+          </div>
+
+          <!-- Etiqueta para la cantidad de personas -->
+          <div class="field-group">
+            <label class="field-label">Número de personas</label>
+            <div class="guests-box">
+              <div class="guests-info">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C605B" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span id="guestLabel">2 personas</span>
+              </div>
+              <div class="counter-controls">
+                <button type="button" class="counter-btn" id="decreaseBtn" aria-label="Reducir personas">−</button>
+                <button type="button" class="counter-btn" id="increaseBtn" aria-label="Aumentar personas">+</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn">Reservar ahora</button>
+          <div class="feedback-toast" id="feedbackMsg"></div>
+        </form>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Etiqueta para las actividades -->
+  <section id="actividades" class="page-section">
+    <div class="section-container">
+      <span class="section-tag">Experiencias locales</span>
+      <h2>Actividades alrededor del hotel</h2>
+      <p class="section-subtitle">Opciones incluidas o disponibles para complementar tu estancia sin prisas.</p>
+
+<div class="cards-grid">
+  <article class="info-card">
+    <div class="card-header">
+      <span class="card-meta">07:30 AM · 3 HORAS</span>
+      <button type="button" class="toggle-img-btn" aria-expanded="false" title="Ver imagen">▼</button>
+    </div>
+    <h3>Senderismo al mirador</h3>
+    <p>Caminata guiada por senderos boscosos con desayuno ligero en la cima.</p>
+    <div class="activity-img-wrap" hidden>
+      <img src="actividad-senderismo.jpg" alt="Senderismo al mirador">
+    </div>
+  </article>
+
+  <article class="info-card">
+    <div class="card-header">
+      <span class="card-meta">04:00 PM · LIBRE</span>
+      <button type="button" class="toggle-img-btn" aria-expanded="false" title="Ver imagen">▼</button>
+    </div>
+    <h3>Fogata y descanso</h3>
+    <p>Tarde tranquila en la terraza principal con bebidas calientes de la región.</p>
+    <div class="activity-img-wrap" hidden>
+      <img src="actividad-fogata.jpg" alt="Fogata y descanso">
+    </div>
+  </article>
+
+  <article class="info-card">
+    <div class="card-header">
+      <span class="card-meta">10:00 AM · 2 HORAS</span>
+      <button type="button" class="toggle-img-btn" aria-expanded="false" title="Ver imagen">▼</button>
+    </div>
+    <h3>Recorrido en bicicleta</h3>
+    <p>Rutas de baja dificultad alrededor del valle con equipo incluido en recepción.</p>
+    <div class="activity-img-wrap" hidden>
+      <img src="actividad-bici.jpg" alt="Recorrido en bicicleta">
+    </div>
+  </article>
+</div>
+    </div>
+  </section>
+
+  <!-- Etiqueta seccion de contacto -->
+  <section id="contacto" class="page-section section-alt">
+    <div class="section-container contact-layout">
+      <div>
+        <span class="section-tag">Atención directa</span>
+        <h2>Contáctanos</h2>
+        <p class="section-subtitle">¿Tienes dudas sobre tu habitación o algún requerimiento especial? Escríbenos directo.</p>
+
+        <ul class="contact-details">
+          <li><strong>Recepción:</strong> +52 (442) 711 7760</li>
+          <li><strong>Correo:</strong> reservas@wichoyloncho.com</li>
+          <li><strong>Ubicación:</strong> Km 25 Carr. Springfield, Jalpan de Serra</li>
+	  <li><strong>Redes sociales:</strong>
+            <a href="https://wa.me/524427117760" target="_blank" style="color: #F7F5F0;">WhatsApp</a> ·
+            <a href="https://www.instagram.com" target="_blank" style="color: #F7F5F0;">Instagram</a> ·
+            <a href="https://www.facebook.com" target="_blank" style="color: #F7F5F0;">Facebook</a>
+          </li>	
+        </ul>
+      </div>
+
+      <form id="contactForm" class="contact-card">
+        <div class="field-group">
+          <label class="field-label" for="contactName">Nombre</label>
+          <div class="input-box">
+            <input type="text" id="contactName" placeholder="Tu nombre completo" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="contactEmail">Correo electrónico</label>
+          <div class="input-box">
+            <input type="email" id="contactEmail" placeholder="tu@correo.com" required>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="contactMessage">Mensaje</label>
+          <div class="input-box">
+            <textarea id="contactMessage" rows="3" placeholder="¿En qué podemos ayudarte?" required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Enviar mensaje</button>
+        <div class="feedback-toast" id="contactFeedback"></div>
+      </form>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
